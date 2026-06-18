@@ -23,19 +23,63 @@ const INVENTORY = [
 ];
 
 /**
+ * @param {Item} item
+ * @returns {boolean} true if the given item is an object of the Item class
+ */
+export function isValidItem(item) {
+  if (typeof item !== "object") return false;
+
+  const expectedKeysAndTypes = {
+    id: "number",
+    name: "string",
+    price: "number",
+    category: "string",
+    quantity: "number",
+  };
+
+  for (const keyName in item) {
+    if (expectedKeysAndTypes[keyName] !== typeof item[keyName]) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
+ * @param {Item[]} items
+ * @returns {boolean} true if the all given items are an object of the Item class
+ */
+export function isValidItemArray(items) {
+  if (!Array.isArray(items)) return false;
+
+  for (const item of items) {
+    if (!isValidItem(item)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
  * @param {Item[]} items
  * @returns {number[]} ids of given items
  */
-function getIds(items) {
-  // TODO
+export function getIds(items) {
+  if (!isValidItemArray(items)) return undefined;
+
+  return items.map((item) => item.id);
 }
 
 /**
  * @param {Item[]} items
  * @returns {string[]} categories of given items
  */
-function getCategories(items) {
-  // TODO
+export function getCategories(items) {
+  if (!isValidItemArray(items)) return undefined;
+
+  return items.map((item) => item.category);
 }
 
 /**
@@ -47,16 +91,24 @@ function getCategories(items) {
  * @param {Item[]} items
  * @returns {string[]} SKUs of given items
  */
-function getSkus(items) {
-  // TODO
+export function getSkus(items) {
+  if (!isValidItemArray(items)) return undefined;
+
+  return items.reduce((acc, cur) => {
+    const SKU = `${cur.id}#${cur.name}#${cur.name.length}`;
+    acc.push(SKU);
+    return acc;
+  }, []);
 }
 
 /**
  * @param {Item[]} items
  * @returns {Item[]} all items in the "fruit" category
  */
-function getFruits(items) {
-  // TODO
+export function getFruits(items) {
+  if (!isValidItemArray(items)) return undefined;
+
+  return items.filter((item) => item.category === "fruit");
 }
 
 /**
@@ -64,8 +116,12 @@ function getFruits(items) {
  * @param {string} category
  * @returns {Item[]} all items in the given category
  */
-function getItemsByCategory(items, category) {
-  // TODO
+export function getItemsByCategory(items, category) {
+  if (!isValidItemArray(items) || typeof category !== "string") {
+    return undefined;
+  }
+
+  return items.filter((item) => item.category === category);
 }
 
 /**
@@ -73,30 +129,48 @@ function getItemsByCategory(items, category) {
  * @param {Item[]} items
  * @returns {Item[]} all cheap items
  */
-function getCheapItems(items) {
-  // TODO
+export function getCheapItems(items) {
+  if (!isValidItemArray(items)) return undefined;
+
+  return items.filter((item) => item.price <= 2.5);
 }
 
 /**
  * @param {Item[]} items
  * @returns {number} the total quantity of all items given
  */
-function countItems(items) {
-  // TODO
+export function countItems(items) {
+  if (!isValidItemArray(items)) return undefined;
+
+  return items.reduce((acc, cur) => acc + cur.quantity, 0);
 }
 
 /**
  * @param {Item[]} items
  * @returns {number} the cost of purchasing every single item
  */
-function getTotalCost(items) {
-  // TODO
+export function getTotalCost(items) {
+  if (!isValidItemArray(items) || items.length === 0) return undefined;
+
+  return items.reduce((acc, cur) => acc + cur.quantity * cur.price, 0);
 }
 
 /**
  * @param {Item[]} items
  * @returns {Item} the item with the highest price
  */
-function getMostExpensiveItem(items) {
-  // TODO
+export function getMostExpensiveItem(items) {
+  if (!isValidItemArray(items) || items.length === 0) return undefined;
+
+  /**
+   * @param {Item} item1
+   * @param {Item} item2
+   * @returns {Item} the item with the higher price
+   */
+  const moreExpensive = (item1, item2) => {
+    if (item1.price >= item2.price) return item1;
+    else return item2;
+  };
+
+  return items.reduce((acc, cur) => moreExpensive(acc, cur));
 }

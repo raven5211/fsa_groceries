@@ -1,0 +1,15 @@
+{
+  "name": "groceries",
+  "version": "1.0.0",
+  "description": "The inventory management system of your favorite local grocery store has broken\r down, and it has been a real headache for the owner to figure out. Luckily, you're\r around to offer your services!",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "vitest": "^4.1.9"
+  }
+}
